@@ -1,0 +1,6 @@
+streamlit>=1.40
+ultralytics
+torch
+plotly
+pandas
+pillow
