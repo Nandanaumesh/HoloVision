@@ -1,8 +1,12 @@
+from pathlib import Path
+
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
 from utils.theme import GOLD, TEAL, html, section, style_fig
+
+VIDEO = Path(__file__).parent.parent / "assets" / "plankton_holography.mp4"
 
 DF = pd.DataFrame({
     "Model": ["FISTA-Net", "ResUNet", "U²-Net"],
@@ -28,14 +32,10 @@ def reconstruction_page():
     section("Module 01 · Reconstruction", "Light, <em>recovered.</em>",
             "Three networks reconstruct sharp specimen images from raw holograms. Here is how they compare.")
 
-    cols = st.columns(4, gap="medium")
-    for i, (m, (hi, fmt, unit, blurb)) in enumerate(METRICS.items()):
-        b = _best(m)
-        with cols[i]:
-            html(f"""<div class="card winner" style="animation-delay:{i*.08}s">
-                <div class="crown">BEST {m} {'↑' if hi else '↓'}</div>
-                <div class="big">{b['Model']}</div>
-                <div class="sub">{fmt.format(b[m])}{unit}</div></div>""")
+    _, mid, _ = st.columns([1, 4, 1])
+    with mid:
+        st.video(str(VIDEO))
+        st.caption("Seeing plankton underwater: how a hologram is recorded and then reconstructed.")
 
     section("Comparison", "Metric by metric")
     tabs = st.tabs(list(METRICS))
